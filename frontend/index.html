@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOD Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🎬 VOD Tracker</h1>
+      <button id="btn-scrape" title="Forcer une mise à jour">↻ Mettre à jour</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="filters">
+      <input type="text" id="search" placeholder="Rechercher un film..." />
+      <select id="filter-platform"><option value="">Toutes les plateformes</option></select>
+      <select id="filter-genre"><option value="">Tous les genres</option></select>
+      <input type="date" id="filter-from" title="Depuis" />
+      <input type="date" id="filter-to" title="Jusqu'au" />
+      <select id="sort">
+        <option value="release_date">Date de sortie</option>
+        <option value="title">Titre</option>
+      </select>
+    </section>
+
+    <div id="status-bar"></div>
+    <div id="grid" class="movie-grid"></div>
+    <div id="pagination"></div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
